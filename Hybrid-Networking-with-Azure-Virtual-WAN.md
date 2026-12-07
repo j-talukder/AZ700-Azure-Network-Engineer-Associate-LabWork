@@ -89,7 +89,7 @@ VWAN-Hub01 with its VPN (Site to site) and User VPN (Point to site) gateways pro
 
 <img width="1870" alt="Azure portal: VWAN-Hub01 overview, User VPN configuration CBA-OVPN-Config" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/deploy-02-hub-overview.png" />
 
-<img width="1870" alt="Azure portal: VWAN-Hub01 VPN (Site to site), no VPN sites" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/deploy-03-hub-s2s.png" />
+<img width="1870" alt="Azure portal: VWAN-Hub01 VPN (Site to site), OnPremises VPN site not connected" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/deploy-03-hub-s2s.png" />
 
 <img width="1870" alt="Azure portal: VWAN-Hub01 User VPN (Point to site), CBA-OVPN-Config" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/deploy-04-hub-p2s.png" />
 
