@@ -581,7 +581,7 @@ Under **192.168.1.6**, the network interfaces and static routes start like this:
 
 The demand-dial interface needs the public IP address of the vWAN VPN gateway. In the Azure portal, go to **VWAN-Hub01 > VPN (Site to site)** and open the gateway. This lab uses the **VPN Gateway Instance 0** public IP.
 
-<img width="1870" alt="Azure portal: Edit VPN Gateway showing the gateway instance public IP addresses" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-21-azure-vpn-gateway-public-ip.png" />
+<img width="1870" alt="Azure portal: Edit VPN Gateway showing the gateway instance public IP addresses, with the OnPremises VPN site behind" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-21-azure-vpn-gateway-public-ip.png" />
 
 Under **192.168.1.6**, right-click **Network Interfaces** and select **New Demand-dial Interface**.
 
