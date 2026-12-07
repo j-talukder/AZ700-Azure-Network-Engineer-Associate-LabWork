@@ -91,6 +91,10 @@ VWAN-Hub01 with its VPN (Site to site) and User VPN (Point to site) gateways pro
 
 <img width="1870" alt="Azure portal: VWAN-Hub01 VPN (Site to site), OnPremises VPN site not connected" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/deploy-03-hub-s2s.png" />
 
+The **OnPremises** VPN site holds the on-premises details: the link IP address is VPN01's public IP, and the private address space is the on-premises VNet range.
+
+<img width="1920" alt="Azure portal: VPN site OnPremises, private address space 192.168.0.0/16, link IP address, connected to VWAN-Hub01" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/deploy-03a-vpn-site-onpremises.png" />
+
 <img width="1870" alt="Azure portal: VWAN-Hub01 User VPN (Point to site), CBA-OVPN-Config" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/deploy-04-hub-p2s.png" />
 
 #### Default route table
