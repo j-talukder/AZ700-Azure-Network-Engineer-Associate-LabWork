@@ -535,10 +535,6 @@ On VPN01, open **Windows Defender Firewall with Advanced Security** and add the 
 <img width="640" alt="Windows Defender Firewall with Advanced Security: Inbound Rules" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-fw-01-inbound-rules.png" />  <img width="640" alt="New Inbound Rule Wizard: Rule Type, Predefined Routing and Remote Access" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-fw-02-rule-type-predefined.png" />  <img width="640" alt="New Inbound Rule Wizard: Predefined Rules L2TP-In, PPTP-In and GRE-In ticked" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-fw-03-predefined-rules.png" />  <img width="640" alt="New Inbound Rule Wizard: Action, Allow the connection" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-fw-04-action-allow.png" />  <img width="640" alt="Inbound Rules: Routing and Remote Access rules enabled" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-fw-05-rras-rules-enabled.png" />
 </pre>
 
-When the Routing and Remote Access service is started, it shows **Start the service** and then **Completing Initialization**:
-
-<img width="332" alt="Routing and Remote Access: Start the service" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-fw-06-start-service.png" />  <img width="326" alt="Routing and Remote Access: Completing Initialization" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-fw-07-initialising.png" />
-
 Right-click **VPN01 (local)** and select **Configure and Enable Routing and Remote Access**.
 
 <img width="925" alt="Context menu on VPN01: Configure and Enable Routing and Remote Access" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-11-configure-enable-rras.png" />
