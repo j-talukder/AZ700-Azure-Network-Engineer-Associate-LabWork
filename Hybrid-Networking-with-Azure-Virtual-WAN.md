@@ -4,7 +4,7 @@ This lab builds an Azure Virtual WAN hub-and-spoke network and connects it to a 
 
 - **Hub:** a Virtual WAN hub with a site-to-site (S2S) VPN gateway and a P2S User VPN gateway.
 - **On-premises:** simulated in Azure, with a domain controller, a RADIUS server, a VPN server and a web server.
-- **Site-to-site tunnel:** the on-premises end is implemented with Windows Server 2025 and its Routing and Remote Access (RRAS) routing capabilities, rather than a third-party appliance. This choice was made to test Microsoft's own offering.
+- **Site-to-site tunnel:** the on-premises end is implemented with Windows Server 2025 and its Routing and Remote Access (RRAS) routing capabilities, rather than a virtual network connection to the hub or an Azure VPN gateway. This choice was made to test Microsoft's Windows Server VPN offering.
 - **Spoke:** a VNet in a remote tenant, connected to the hub cross-tenant and hosting a second web server.
 - **P2S authentication:** certificate-based authentication, and RADIUS against Active Directory, over both IKEv2 and OpenVPN.
 
