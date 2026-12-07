@@ -612,6 +612,10 @@ The **Azure-VWAN** interface now appears under Network Interfaces.
 
 <img width="1113" alt="Network Interfaces: Azure-VWAN demand-dial interface added" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-31-demand-dial-interface-added.png" />
 
+Check that forwarding is enabled: right-click **192.168.1.6**, select **Properties**, and on the **IPv4** tab confirm that **Enable IPv4 Forwarding** is ticked.
+
+<img width="400" alt="192.168.1.6 Properties, IPv4 tab: Enable IPv4 Forwarding ticked" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-31a-ipv4-forwarding.png" />
+
 ##### Set the pre-shared key
 
 Right-click **Azure-VWAN** and select **Properties**. On the **Security** tab, select **Use preshared key for authentication** and enter the key. This lab uses **azurelab**. The same key must be entered on the Azure connection later.
