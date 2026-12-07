@@ -517,6 +517,28 @@ In Server Manager, open **Tools > Routing and Remote Access**. The console autom
 
 <img width="927" alt="Routing and Remote Access console before configuration" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-10-rras-console-initial.png" />
 
+
+
+configure firewall
+
+<img width="1047" height="784" alt="image" src="images/hs-041.png" />
+
+<img width="714" height="581" alt="image" src="images/hs-042.png" />
+
+<img width="714" height="581" alt="image" src="images/hs-043.png" />
+
+<img width="714" height="581" alt="image" src="images/hs-044.png" />
+
+<img width="1047" height="784" alt="image" src="images/hs-045.png" />
+
+<img width="332" height="162" alt="image" src="images/hs-046.png" />
+
+<img width="326" height="133" alt="image" src="images/hs-047.png" />
+
+
+
+
+
 Right-click **VPN01 (local)** and select **Configure and Enable Routing and Remote Access**.
 
 <img width="925" alt="Context menu on VPN01: Configure and Enable Routing and Remote Access" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/vpn01-11-configure-enable-rras.png" />
