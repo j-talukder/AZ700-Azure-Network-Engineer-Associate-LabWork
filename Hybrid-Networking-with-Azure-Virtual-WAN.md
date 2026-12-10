@@ -867,6 +867,7 @@ WEB01 and WEB02 are two nginx web servers on opposite sides of the vWAN: WEB01 i
 
 | Setting | WEB01 | WEB02 |
 |---|---|---|
+| Operating system | Ubuntu 22.04 | Ubuntu 22.04 |
 | IP address | 192.168.2.4 | 10.4.1.4 |
 | Environment | On-premises | Spoke 01 (different Azure tenant) |
 | VNet / subnet | Vnet-OnPrem / WEB-Subnet (192.168.2.0/24) | Vnet-Spoke01 / WEB-Subnet (10.4.1.0/24) |
