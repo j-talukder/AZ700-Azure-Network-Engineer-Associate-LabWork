@@ -45,7 +45,7 @@ The end-to-end tests connect a laptop over P2S and reach the web servers on-prem
 - [Domain Controller: DC01](#domain-controller-dc01)
 - [Network Policy Server (RADIUS): NPS01](#network-policy-server-radius-nps01)
 - [Virtual Private Network (VPN) Server: VPN01](#virtual-private-network-vpn-server-vpn01)
-- [Point-to-Site: Certificate-Based Authentication](#point-to-site-certificate-based-authentication)
+- [Test connectivity: P2S client (certificate-based authentication) to on-premises VPN01](#test-connectivity-p2s-client-certificate-based-authentication-to-on-premises-vpn01)
 
 **[Phase 2: Spoke Integration, Routing & End-to-End Testing](#phase-2-spoke-integration-routing--end-to-end-testing)**
 
@@ -126,7 +126,7 @@ A User VPN configuration holds the P2S server settings: tunnel type and how clie
 
 | Configuration | Tunnel type | Authentication | NPS01 method | VPN client | Used in |
 |---|---|---|---|---|---|
-| CBA-OVPN-Config | OpenVPN | Azure certificate (P2SRootCert) | Not used (no RADIUS) | Azure VPN Client | [CBA](#point-to-site-certificate-based-authentication) |
+| CBA-OVPN-Config | OpenVPN | Azure certificate (P2SRootCert) | Not used (no RADIUS) | Azure VPN Client | [CBA](#test-connectivity-p2s-client-certificate-based-authentication-to-on-premises-vpn01) |
 | RADIUS-IKEv2-Config | IKEv2 | RADIUS (NPS01) | EAP-MSCHAPv2 | Windows built-in VPN client | [Test-P2S-WEB01](#test-connectivity-p2s-client-ikev2-to-on-premises-web01) |
 | RADIUS-OVPN-Config | OpenVPN | RADIUS (NPS01) | PAP | Azure VPN Client | [Test-P2S-WEB02](#test-connectivity-p2s-client-openvpn-to-spoke-web02) |
 
@@ -141,7 +141,7 @@ A User VPN configuration holds the P2S server settings: tunnel type and how clie
 
 #### Certificate-based authentication (CBA)
 
-CBA-OVPN-Config uses **Azure certificate** authentication. The root certificate is named **P2SRootCert**, and its public certificate data is the Base64 text of the root certificate. Clients authenticate with a child certificate issued from this root (see [CBA](#point-to-site-certificate-based-authentication)).
+CBA-OVPN-Config uses **Azure certificate** authentication. The root certificate is named **P2SRootCert**, and its public certificate data is the Base64 text of the root certificate. Clients authenticate with a child certificate issued from this root (see [CBA](#test-connectivity-p2s-client-certificate-based-authentication-to-on-premises-vpn01)).
 
 > [!NOTE]
 > **Where the certificate data comes from:** [Deploy-HybridVWAN.ps1](Deploy-HybridVWAN.ps1) runs `az network vpn-server-config create` with `--vpn-client-root-certs "…\P2SRootCert.cer"`. The CLI reads the DER-encoded file, converts it to Base64 and uploads it. Azure stores it as text, which is what the portal shows.
@@ -664,7 +664,7 @@ In the Azure portal, the **OnPremises** site shows **Connected**.
 
 ---
 
-### Point-to-Site: Certificate-Based Authentication
+### Test connectivity: P2S client (certificate-based authentication) to on-premises VPN01
 
 Certificate-based authentication is the simplest way to test point-to-site (P2S) VPN connectivity to the vWAN hub. It needs no extra infrastructure, so it's used here first. RADIUS authentication against on-premises infrastructure is added later (see NPS01).
 
