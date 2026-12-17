@@ -1352,7 +1352,7 @@ Once connected, the client receives the VPN routes from the hub. The on-premises
 |---|---|
 | 10.3.0.0/16 | Virtual hub private address space |
 | 192.168.0.0/16 | On-premises network |
-| 10.4.0.0/16 | Vnet-Spoke01 (WEB02), Tenant A |
+| 10.4.0.0/16 | Vnet-Spoke01 (WEB02) |
 | 172.16.1.128/25, 172.16.1.0/25 | P2S client address pool |
 
 <img width="1251" alt="Azure VPN Client: connected, VPN IP address and VPN routes highlighted" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/p2sweb02-08-azure-vpn-client-connected.png" />
