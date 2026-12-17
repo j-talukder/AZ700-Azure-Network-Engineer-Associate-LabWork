@@ -5,14 +5,14 @@ This lab builds an Azure Virtual WAN hub-and-spoke network and connects it to a 
 - **Hub:** a Virtual WAN hub with a site-to-site (S2S) VPN gateway and a P2S User VPN gateway.
 - **On-premises:** simulated in Azure, with a domain controller, a RADIUS server, a VPN server and a web server.
 - **Site-to-site tunnel:** the on-premises end is implemented with Windows Server 2025 and its Routing and Remote Access (RRAS) routing capabilities, rather than a virtual network connection to the hub or an Azure VPN gateway. This choice was made to test Microsoft's Windows Server VPN offering.
-- **Spoke:** a VNet in a remote tenant, connected to the hub cross-tenant and hosting a second web server.
+- **Spoke:** a VNet in Tenant A, connected cross-tenant to the hub in Tenant B and hosting a second web server.
 - **P2S authentication:** certificate-based authentication, and RADIUS against Active Directory, over both IKEv2 and OpenVPN.
 
 The end-to-end tests connect a laptop over P2S and reach the web servers on-premises and in the spoke.
 
 ## Architecture
 
-<img width="1250" alt="Architecture: Virtual WAN hub with S2S and P2S gateways, simulated on-premises network connected over S2S through VPN01, P2S client, and a spoke VNet in a remote tenant" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/architecture.png" />
+<img width="1250" alt="Architecture: Virtual WAN hub with S2S and P2S gateways, simulated on-premises network connected over S2S through VPN01, P2S client, and a spoke VNet in Tenant A" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/architecture.png" />
 
 ## Virtual Network Spaces
 
@@ -857,7 +857,7 @@ The IIS start page in a browser:
 
 ### Configure the web servers (WEB01 and WEB02)
 
-WEB01 and WEB02 are two nginx web servers on opposite sides of the vWAN: WEB01 is on-premises and WEB02 is in Spoke 01, a spoke in a different Azure tenant. Each one serves a customised default page that shows its own hostname in a different colour, so it's obvious which server answered a request when testing connectivity through the hub.
+WEB01 and WEB02 are two nginx web servers on opposite sides of the vWAN: WEB01 is on-premises and WEB02 is in Spoke 01, a spoke in Tenant A, a different tenant from the hub. Each one serves a customised default page that shows its own hostname in a different colour, so it's obvious which server answered a request when testing connectivity through the hub.
 
 **Prerequisites**
 
@@ -869,7 +869,7 @@ WEB01 and WEB02 are two nginx web servers on opposite sides of the vWAN: WEB01 i
 |---|---|---|
 | Operating system | Ubuntu 22.04 | Ubuntu 22.04 |
 | IP address | 192.168.2.4 | 10.4.1.4 |
-| Environment | On-premises | Spoke 01 (different Azure tenant) |
+| Environment | On-premises | Spoke 01 (Tenant A) |
 | VNet / subnet | Vnet-OnPrem / WEB-Subnet (192.168.2.0/24) | Vnet-Spoke01 / WEB-Subnet (10.4.1.0/24) |
 | Web server | nginx | nginx |
 | Page colour | Red | Blue |
@@ -957,7 +957,7 @@ EOF
 
 ### Connect a cross-tenant virtual network (spoke) to the Virtual WAN hub
 
-This part of the lab connects a virtual network in a separate Azure tenant to the vWAN hub, so the laptop (over P2S) can reach WEB02 in that remote spoke.
+This part of the lab connects a virtual network in Tenant A to the vWAN hub in Tenant B, so the laptop (over P2S) can reach WEB02 in that spoke.
 
 **Prerequisites**
 
@@ -1049,7 +1049,7 @@ The hub's default route table now has one more route than in the certificate-bas
 |---|---|
 | $\color{#1EB446}{\textbf{172.16.1.0/25}}$, $\color{#1EB446}{\textbf{172.16.1.128/25}}$ | P2S client address pool |
 | $\color{#1E82FF}{\textbf{192.168.0.0/16}}$ | On-premises network, via VPN01's S2S tunnel |
-| $\color{#AA50FF}{\textbf{10.4.0.0/16}}$ | Vnet-Spoke01, a VNet in a separate Azure tenant  |
+| $\color{#AA50FF}{\textbf{10.4.0.0/16}}$ | Vnet-Spoke01, a VNet in Tenant A  |
 
 <img width="1870" alt="Azure portal: effective routes for VWAN-Hub01 defaultRouteTable including 10.4.0.0/16" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/spoke-03-effective-routes.png" />
 
@@ -1210,7 +1210,7 @@ The same page in a browser:
 
 ### Test connectivity: P2S client (OpenVPN) to spoke WEB02
 
-This test connects the laptop to the vWAN hub with the **Azure VPN Client** over **OpenVPN**, using the **RADIUS-OVPN-Config** User VPN configuration. Sign-in is handled by the RADIUS server on-premises (NPS01). The test then reaches WEB02 in Spoke 01 (Vnet-Spoke01, 10.4.0.0/16), which is in a different Azure tenant. PAP is deliberately left disabled on NPS01, so the first connection fails; the failure is traced on NPS01 and fixed by enabling PAP.
+This test connects the laptop to the vWAN hub with the **Azure VPN Client** over **OpenVPN**, using the **RADIUS-OVPN-Config** User VPN configuration. Sign-in is handled by the RADIUS server on-premises (NPS01). The test then reaches WEB02 in Spoke 01 (Vnet-Spoke01, 10.4.0.0/16), which is in Tenant A, a different tenant from the hub. PAP is deliberately left disabled on NPS01, so the first connection fails; the failure is traced on NPS01 and fixed by enabling PAP.
 
 **Prerequisites**
 
@@ -1225,7 +1225,7 @@ This test connects the laptop to the vWAN hub with the **Azure VPN Client** over
 | Client | Azure VPN Client (OpenVPN) |
 | User | vpn.user, domain azurelab.local |
 | Laptop | Wi-Fi 192.168.0.117 (interface 9); P2S 172.16.1.2 (interface 45) |
-| WEB02 | 10.4.1.4, Vnet-Spoke01 (different Azure tenant) |
+| WEB02 | 10.4.1.4, Vnet-Spoke01 (Tenant A) |
 | NPS01 authentication method | PAP (enabled during this test) |
 
 #### Connect the laptop
@@ -1352,7 +1352,7 @@ Once connected, the client receives the VPN routes from the hub. The on-premises
 |---|---|
 | 10.3.0.0/16 | Virtual hub private address space |
 | 192.168.0.0/16 | On-premises network |
-| 10.4.0.0/16 | Vnet-Spoke01 (WEB02), different Azure tenant |
+| 10.4.0.0/16 | Vnet-Spoke01 (WEB02), Tenant A |
 | 172.16.1.128/25, 172.16.1.0/25 | P2S client address pool |
 
 <img width="1251" alt="Azure VPN Client: connected, VPN IP address and VPN routes highlighted" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/p2sweb02-08-azure-vpn-client-connected.png" />
