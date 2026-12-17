@@ -85,7 +85,6 @@ az network vhub create `
     --location $Location `
     --sku "Standard" `
     --hub-routing-preference "VpnGateway" `
-    --no-wait
 
 # ===================== VPN server configurations =====================
 
@@ -122,7 +121,6 @@ az network vpn-gateway create `
     --vhub $VirtualHubName `
     --name "VPN-S2S-Gateway" `
     --scale-unit 1 `
-    --no-wait
 
 $ConfigId = az network vpn-server-config show `
     --resource-group $ResourceGroupVWAN `
@@ -138,7 +136,6 @@ az network p2s-vpn-gateway create `
     --scale-unit 1 `
     --vpn-server-config $ConfigId `
     --address-space "172.16.1.0/24" `
-    --no-wait
 
 # ===================== S2S site and connection =====================
 
