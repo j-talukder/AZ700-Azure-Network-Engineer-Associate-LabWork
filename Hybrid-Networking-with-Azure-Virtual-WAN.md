@@ -1225,7 +1225,7 @@ This test connects the laptop to the vWAN hub with the **Azure VPN Client** over
 | Client | Azure VPN Client (OpenVPN) |
 | User | vpn.user, domain azurelab.local |
 | Laptop | Wi-Fi 192.168.0.117 (interface 9); P2S 172.16.1.2 (interface 45) |
-| WEB02 | 10.4.1.4, Vnet-Spoke01 (Tenant A) |
+| WEB02 | 10.4.1.4, Vnet-Spoke01 |
 | NPS01 authentication method | PAP (enabled during this test) |
 
 #### Connect the laptop
