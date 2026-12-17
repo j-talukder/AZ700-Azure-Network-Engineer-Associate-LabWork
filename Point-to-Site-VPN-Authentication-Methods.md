@@ -1,6 +1,6 @@
 # Azure Point-to-Site VPN: RADIUS, Microsoft Entra ID and Multiple Authentication
 
-This lab builds a point-to-site (P2S) VPN on a single Azure virtual network with a route-based VPN gateway. The Azure resources (the virtual network, the virtual machines and the VPN gateway) are already deployed with the Azure CLI, using [script.ps1](script.ps1); this document walks through the configuration in the portal, on the servers and in the VPN clients. It tests three ways for a laptop to sign in:
+This lab builds a point-to-site (P2S) VPN on a single Azure virtual network with a route-based VPN gateway. The Azure resources (the virtual network, the virtual machines and the VPN gateway) are already deployed with the Azure CLI, using [P2S-VPNGateway.ps1](scripts/P2S-VPNGateway.ps1); this document walks through the configuration in the portal, on the servers and in the VPN clients. It tests three ways for a laptop to sign in:
 
 - **RADIUS:** an on-network domain controller and Network Policy Server (NPS) authenticate users against Active Directory.
 - **Microsoft Entra ID:** users sign in with their Entra ID account through the Azure VPN Client.

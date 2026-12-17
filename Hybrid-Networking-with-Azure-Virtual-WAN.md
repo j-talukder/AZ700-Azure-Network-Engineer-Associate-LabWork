@@ -1,6 +1,6 @@
 # Azure Virtual WAN: Hybrid Hub-and-Spoke with S2S and P2S VPN
 
-This lab builds an Azure Virtual WAN hub-and-spoke network and connects it to a simulated on-premises network, with remote users connecting over point-to-site (P2S) VPN. The Azure resources are deployed with the Azure CLI, using [Deploy-HybridVWAN.ps1](Deploy-HybridVWAN.ps1); this document walks through them in the portal and on the servers to document how the lab fits together.
+This lab builds an Azure Virtual WAN hub-and-spoke network and connects it to a simulated on-premises network, with remote users connecting over point-to-site (P2S) VPN. The Azure resources are deployed with the Azure CLI, using [Deploy-HybridVWAN.ps1](scripts/Deploy-HybridVWAN.ps1); this document walks through them in the portal and on the servers to document how the lab fits together.
 
 - **Hub:** a Virtual WAN hub with a site-to-site (S2S) VPN gateway and a P2S User VPN gateway.
 - **On-premises:** simulated in Azure, with a domain controller, a RADIUS server, a VPN server and a web server.
@@ -144,7 +144,7 @@ A User VPN configuration holds the P2S server settings: tunnel type and how clie
 CBA-OVPN-Config uses **Azure certificate** authentication. The root certificate is named **P2SRootCert**, and its public certificate data is the Base64 text of the root certificate. Clients authenticate with a child certificate issued from this root (see [CBA](#test-connectivity-p2s-client-certificate-to-on-premises-vpn01)).
 
 > [!NOTE]
-> **Where the certificate data comes from:** [Deploy-HybridVWAN.ps1](Deploy-HybridVWAN.ps1) runs `az network vpn-server-config create` with `--vpn-client-root-certs "…\P2SRootCert.cer"`. The CLI reads the DER-encoded file, converts it to Base64 and uploads it. Azure stores it as text, which is what the portal shows.
+> **Where the certificate data comes from:** [Deploy-HybridVWAN.ps1](scripts/Deploy-HybridVWAN.ps1) runs `az network vpn-server-config create` with `--vpn-client-root-certs "…\P2SRootCert.cer"`. The CLI reads the DER-encoded file, converts it to Base64 and uploads it. Azure stores it as text, which is what the portal shows.
 
 The **Azure certificate** tab of CBA-OVPN-Config:
 
@@ -735,7 +735,7 @@ Export **P2SRootCert** without its private key, in **DER encoded binary X.509 (.
 <tr valign="top"><td><img width="535" alt="Certificate Export Wizard: do not export the private key" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/cba-02-export-no-private-key.png" /></td><td><img width="535" alt="Certificate Export Wizard: DER encoded binary X.509 (.CER)" src="images/Hybrid-Networking-with-Azure-Virtual-WAN/cba-03-export-der-format.png" /></td></tr>
 </table>
 
-The resulting **P2SRootCert.cer** file is used by **[Deploy-HybridVWAN.ps1](Deploy-HybridVWAN.ps1)** (in this repo) when it creates the User VPN configuration with the Azure CLI:
+The resulting **P2SRootCert.cer** file is used by **[Deploy-HybridVWAN.ps1](scripts/Deploy-HybridVWAN.ps1)** (in this repo) when it creates the User VPN configuration with the Azure CLI:
 
 ```powershell
 az network vpn-server-config create `
