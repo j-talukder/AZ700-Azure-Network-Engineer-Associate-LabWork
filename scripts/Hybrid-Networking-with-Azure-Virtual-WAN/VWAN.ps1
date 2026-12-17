@@ -4,11 +4,11 @@
 
 .NOTES
     PowerShell scripts deployment order:
-        1 - Documentation - OnPremises-Script.ps1  (Tenant A)
-        2 - Documentation - VWAN-Script.ps1        (Tenant B)
-        3 - Documentation - Spoke.ps1              (Tenant A)
+        1 - OnPremises.ps1  (Tenant A)
+        2 - VWAN.ps1        (Tenant B)
+        3 - Spoke.ps1       (Tenant A)
 
-    Prerequisite: Documentation - OnPremises-Script.ps1 must be completed before running this script.
+    Prerequisite: OnPremises.ps1 must be completed before running this script.
 
 	Connecting the cross-tenant virtual network "Vnet-Spoke01" to the hub is not
     part of this script. For those steps, see the main write-up:
@@ -17,10 +17,10 @@
 
 # ===================== Prerequisite check =====================
 
-$Confirm = Read-Host "Has Documentation - OnPremises-Script.ps1 completed? (Y/N)"
+$Confirm = Read-Host "Has OnPremises.ps1 completed? (Y/N)"
 if ($Confirm -notmatch '^[Yy]$')
 {
-    Write-Host "Run Documentation - OnPremises-Script.ps1 first, then run this script again." -ForegroundColor Red
+    Write-Host "Run OnPremises.ps1 first, then run this script again." -ForegroundColor Red
     pause
     exit
 }

@@ -4,9 +4,9 @@
 
 .NOTES
     PowerShell scripts deployment order:
-        1 - Documentation - OnPremises-Script.ps1  (Tenant A)
-        2 - Documentation - VWAN-Script.ps1        (Tenant B)
-        3 - Documentation - Spoke.ps1              (Tenant A)
+        1 - OnPremises.ps1  (Tenant A)
+        2 - VWAN.ps1        (Tenant B)
+        3 - Spoke.ps1       (Tenant A)
 #>
 
 # ===================== Log into Azure subscription =====================
