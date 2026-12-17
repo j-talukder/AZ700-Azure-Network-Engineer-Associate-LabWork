@@ -1210,7 +1210,7 @@ The same page in a browser:
 
 ### Test connectivity: P2S client (OpenVPN) to spoke WEB02
 
-This test connects the laptop to the vWAN hub with the **Azure VPN Client** over **OpenVPN**, using the **RADIUS-OVPN-Config** User VPN configuration. Sign-in is handled by the RADIUS server on-premises (NPS01). The test then reaches WEB02 in Spoke 01 (Vnet-Spoke01, 10.4.0.0/16), which is in Tenant A, a different tenant from the hub. PAP is deliberately left disabled on NPS01, so the first connection fails; the failure is traced on NPS01 and fixed by enabling PAP.
+This test connects the laptop to the vWAN hub with the **Azure VPN Client** over **OpenVPN**, using the **RADIUS-OVPN-Config** User VPN configuration. Sign-in is handled by the RADIUS server on-premises (NPS01). The test then reaches WEB02 in Spoke 01 (Vnet-Spoke01, 10.4.0.0/16). PAP is deliberately left disabled on NPS01, so the first connection fails; the failure is traced on NPS01 and fixed by enabling PAP.
 
 **Prerequisites**
 
