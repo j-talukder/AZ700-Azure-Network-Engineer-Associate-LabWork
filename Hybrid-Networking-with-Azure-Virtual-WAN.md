@@ -16,25 +16,25 @@ The end-to-end tests connect a laptop over P2S and reach the web servers on-prem
 
 ## Virtual Network Spaces
 
-| Resource Type | Resource Name / Subnet | CIDR Block | Environment |
-| :--- | :--- | :--- | :--- |
-| <img src="https://code.benco.io/icon-collection/azure-icons/Virtual-Networks.svg" width="20" height="20" align="center" alt="VNet"> **On-Premises VNet** | **`Vnet-OnPrem`** | **`192.168.0.0/16`** | On-Premises |
-| &nbsp;&nbsp;&nbsp;↳ *Subnet* | `SharedServices` | `192.168.1.0/24` | On-Premises |
-| &nbsp;&nbsp;&nbsp;↳ *Subnet* | `WEB-Subnet` | `192.168.2.0/24` | On-Premises |
-| <img src="https://code.benco.io/icon-collection/azure-icons/Virtual-WANs.svg" width="20" height="20" align="center" alt="VWAN"> **Virtual Hub (Private Address Space)** | **`VWAN-Hub01`** | **`10.3.0.0/16`** | Virtual WAN hub |
-| <img src="https://code.benco.io/icon-collection/azure-icons/Virtual-WANs.svg" width="20" height="20" align="center" alt="VWAN"> **P2S Client Pool** | *N/A* | **`172.16.1.0/24`** | Virtual WAN hub |
-| <img src="https://code.benco.io/icon-collection/azure-icons/Virtual-Networks.svg" width="20" height="20" align="center" alt="VNet"> **Spoke 01 VNet** | **`Vnet-Spoke01`** | **`10.4.0.0/16`** | Spoke 01 (remote tenant) |
-| &nbsp;&nbsp;&nbsp;↳ *Subnet* | `WEB-Subnet` | `10.4.1.0/24` | Spoke 01 (remote tenant) |
+| Resource Type | Resource Name / Subnet | CIDR Block | Environment | Tenant |
+| :--- | :--- | :--- | :--- | :--- |
+| <img src="https://code.benco.io/icon-collection/azure-icons/Virtual-Networks.svg" width="20" height="20" align="center" alt="VNet"> **On-Premises VNet** | **`Vnet-OnPrem`** | **`192.168.0.0/16`** | On-Premises | Tenant A |
+| &nbsp;&nbsp;&nbsp;↳ *Subnet* | `SharedServices` | `192.168.1.0/24` | On-Premises | Tenant A |
+| &nbsp;&nbsp;&nbsp;↳ *Subnet* | `WEB-Subnet` | `192.168.2.0/24` | On-Premises | Tenant A |
+| <img src="https://code.benco.io/icon-collection/azure-icons/Virtual-WANs.svg" width="20" height="20" align="center" alt="VWAN"> **Virtual Hub (Private Address Space)** | **`VWAN-Hub01`** | **`10.3.0.0/16`** | Virtual WAN hub | Tenant B |
+| <img src="https://code.benco.io/icon-collection/azure-icons/Virtual-WANs.svg" width="20" height="20" align="center" alt="VWAN"> **P2S Client Pool** | *N/A* | **`172.16.1.0/24`** | Virtual WAN hub | Tenant B |
+| <img src="https://code.benco.io/icon-collection/azure-icons/Virtual-Networks.svg" width="20" height="20" align="center" alt="VNet"> **Spoke 01 VNet** | **`Vnet-Spoke01`** | **`10.4.0.0/16`** | Spoke 01 | Tenant A |
+| &nbsp;&nbsp;&nbsp;↳ *Subnet* | `WEB-Subnet` | `10.4.1.0/24` | Spoke 01 | Tenant A |
 
 ## Virtual Machines
 
-| Server Name | IP Address | Purpose | Environment | Subnet |
-| :--- | :--- | :--- | :--- | :--- |
-| <img src="https://code.benco.io/icon-collection/logos/windows.svg" width="20" height="20" align="center" alt="Windows"> **DC01** | `192.168.1.4` | Domain Controller | On-Premises | `SharedServices` |
-| <img src="https://code.benco.io/icon-collection/logos/windows.svg" width="20" height="20" align="center" alt="Windows"> **NPS01** | `192.168.1.5` | Network Policy Server (RADIUS) | On-Premises | `SharedServices` |
-| <img src="https://code.benco.io/icon-collection/logos/windows.svg" width="20" height="20" align="center" alt="Windows"> **VPN01** | `192.168.1.6` | Routing and Remote Access server | On-Premises | `SharedServices` |
-| <img src="https://code.benco.io/icon-collection/logos/linux-tux-colour.svg" width="20" height="20" align="center" alt="Linux"> **WEB01** | `192.168.2.4` | Web Server | On-Premises | `WEB-Subnet` |
-| <img src="https://code.benco.io/icon-collection/logos/linux-tux-colour.svg" width="20" height="20" align="center" alt="Linux"> **WEB02** | `10.4.1.4` | Web Server | Spoke 01 (remote tenant) | `WEB-Subnet` |
+| Server Name | IP Address | Purpose | Environment | Tenant | Subnet |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| <img src="https://code.benco.io/icon-collection/logos/windows.svg" width="20" height="20" align="center" alt="Windows"> **DC01** | `192.168.1.4` | Domain Controller | On-Premises | Tenant A | `SharedServices` |
+| <img src="https://code.benco.io/icon-collection/logos/windows.svg" width="20" height="20" align="center" alt="Windows"> **NPS01** | `192.168.1.5` | Network Policy Server (RADIUS) | On-Premises | Tenant A | `SharedServices` |
+| <img src="https://code.benco.io/icon-collection/logos/windows.svg" width="20" height="20" align="center" alt="Windows"> **VPN01** | `192.168.1.6` | Routing and Remote Access server | On-Premises | Tenant A | `SharedServices` |
+| <img src="https://code.benco.io/icon-collection/logos/linux-tux-colour.svg" width="20" height="20" align="center" alt="Linux"> **WEB01** | `192.168.2.4` | Web Server | On-Premises | Tenant A | `WEB-Subnet` |
+| <img src="https://code.benco.io/icon-collection/logos/linux-tux-colour.svg" width="20" height="20" align="center" alt="Linux"> **WEB02** | `10.4.1.4` | Web Server | Spoke 01 | Tenant A | `WEB-Subnet` |
 
 ## Contents
 
